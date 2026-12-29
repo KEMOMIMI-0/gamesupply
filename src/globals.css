@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../vendor/shadcn-tailwind-4.13.0.css";
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   The --site-* variables are the single source of truth for the visual theme
+   and are the surface the Sites design workbench (Nudge) writes to.
+   --------------------------------------------------------------------------- */
+:root {
+  --site-bg: #0a0d14;
+  --site-fg: #edf1f8;
+  --site-accent: #c8f14b;
+  --site-on-accent: #11150a;
+  --site-surface: #121826;
+  --site-muted: #8d99af;
+  --site-border: #232d42;
+  --site-font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --site-radius: 14px;
+  --site-space: 1;
+  --site-type: 1;
+  --site-motion: 1;
+
+  /* Semantic accents outside the Nudge palette */
+  --favorite: #ff8fa3;
+  --notice: #ffb454;
+
+  color-scheme: dark;
+}
+
+:root {
+  --background: var(--site-bg);
+  --foreground: var(--site-fg);
+  --card: var(--site-surface);
+  --card-foreground: var(--site-fg);
+  --popover: color-mix(in srgb, var(--site-surface) 94%, var(--site-fg));
+  --popover-foreground: var(--site-fg);
+  --primary: var(--site-accent);
+  --primary-foreground: var(--site-on-accent);
+  --secondary: color-mix(in srgb, var(--site-fg) 6%, var(--site-surface));
+  --secondary-foreground: var(--site-fg);
+  --muted: color-mix(in srgb, var(--site-fg) 6%, var(--site-surface));
+  --muted-foreground: var(--site-muted);
+  --accent: color-mix(in srgb, var(--site-fg) 9%, var(--site-surface));
+  --accent-foreground: var(--site-fg);
+  --destructive: #ff6b6b;
+  --border: var(--site-border);
+  --input: var(--site-border);
+  --ring: var(--site-accent);
+  --radius: var(--site-radius);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --font-sans: var(--site-font);
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --spacing: calc(0.25rem * var(--site-space, 1));
+  --text-xs: calc(0.75rem * var(--site-type, 1));
+  --text-sm: calc(0.875rem * var(--site-type, 1));
+  --text-base: calc(1rem * var(--site-type, 1));
+  --text-lg: calc(1.125rem * var(--site-type, 1));
+  --text-xl: calc(1.25rem * var(--site-type, 1));
+  --text-2xl: calc(1.5rem * var(--site-type, 1));
+  --text-3xl: calc(1.875rem * var(--site-type, 1));
+  --text-4xl: calc(2.25rem * var(--site-type, 1));
+  --text-5xl: calc(3rem * var(--site-type, 1));
+  --text-6xl: calc(3.75rem * var(--site-type, 1));
+  --default-transition-duration: calc(150ms * var(--site-motion, 1));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--site-bg);
+    color: var(--site-fg);
+    font-family: var(--site-font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--site-accent) 36%, transparent);
+    color: var(--site-fg);
+  }
+
+  button,
+  a {
+    transition-duration: calc(150ms * var(--site-motion, 1));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    button,
+    a {
+      transition-duration: 0ms;
+    }
+  }
+}
+
+/* Ambient grid used behind the intro and the spotlight card */
+.bg-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--site-fg) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--site-fg) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 44px 44px;
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 55% 0%,
+    black 25%,
+    transparent 78%
+  );
+}
+
+/* Resource card surface; --accent-c is set per category */
+.resource-card {
+  --accent-c: var(--site-accent);
+  transition:
+    translate calc(220ms * var(--site-motion, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+    border-color calc(220ms * var(--site-motion, 1)) ease,
+    box-shadow calc(220ms * var(--site-motion, 1)) ease,
+    background-color calc(220ms * var(--site-motion, 1)) ease;
+}
+
+@media (hover: hover) {
+  .resource-card:hover {
+    translate: 0 -3px;
+    border-color: color-mix(in srgb, var(--accent-c) 46%, var(--site-border));
+    background-color: color-mix(in srgb, var(--accent-c) 4%, var(--site-surface));
+    box-shadow: 0 18px 40px -22px
+      color-mix(in srgb, var(--accent-c) 60%, transparent);
+  }
+}
+
+.resource-card:has([data-card-link]:focus-visible) {
+  border-color: var(--site-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-accent) 26%, transparent);
+}
+
+.fav-button {
+  border-color: var(--site-border);
+  background-color: var(--secondary);
+  color: var(--site-muted);
+  transition:
+    color calc(160ms * var(--site-motion, 1)) ease,
+    border-color calc(160ms * var(--site-motion, 1)) ease,
+    background-color calc(160ms * var(--site-motion, 1)) ease,
+    scale calc(160ms * var(--site-motion, 1)) ease;
+}
+
+.fav-button:hover {
+  color: var(--site-fg);
+  border-color: color-mix(in srgb, var(--site-fg) 30%, var(--site-border));
+}
+
+.fav-button:active {
+  scale: 0.92;
+}
+
+.fav-button[aria-pressed="true"],
+.fav-button[aria-pressed="true"]:hover {
+  color: var(--favorite);
+  border-color: color-mix(in srgb, var(--favorite) 48%, transparent);
+  background-color: color-mix(in srgb, var(--favorite) 13%, transparent);
+}
+
+.spotlight-card {
+  --accent-c: var(--site-accent);
+  background:
+    radial-gradient(
+      120% 110% at 100% 0%,
+      color-mix(in srgb, var(--accent-c) 16%, transparent) 0%,
+      transparent 55%
+    ),
+    var(--site-surface);
+  border-color: color-mix(in srgb, var(--accent-c) 30%, var(--site-border));
+  box-shadow: 0 24px 60px -34px
+    color-mix(in srgb, var(--accent-c) 55%, transparent);
+  transition:
+    border-color calc(220ms * var(--site-motion, 1)) ease,
+    box-shadow calc(220ms * var(--site-motion, 1)) ease;
+}
+
+@media (hover: hover) {
+  .spotlight-card:hover {
+    border-color: color-mix(in srgb, var(--accent-c) 52%, var(--site-border));
+  }
+}
+
+.dialog-surface {
+  --accent-c: var(--site-accent);
+  background: var(--site-surface);
+  border-color: var(--site-border);
+}
+
+/* Top announcement strip */
+.announcement-bar {
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--notice) 32%, var(--site-border));
+  background:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--notice) 15%, transparent),
+      color-mix(in srgb, var(--notice) 6%, transparent)
+    ),
+    var(--site-bg);
+}
+
+.announcement-tag {
+  border-color: color-mix(in srgb, var(--notice) 50%, transparent);
+  background-color: color-mix(in srgb, var(--notice) 18%, var(--site-surface));
+  color: var(--notice);
+}
+
+.announcement-em {
+  color: var(--notice);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in calc(420ms * var(--site-motion, 1))
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--stagger, 0) * 36ms * var(--site-motion, 1));
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot calc(2.4s * var(--site-motion, 1)) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot {
+    animation: none;
+  }
+}
