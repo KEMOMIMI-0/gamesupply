@@ -45,4 +45,4 @@
 - `components/ResourceCard.tsx` / `ResourceDialog.tsx` 资源卡片与详情弹窗
 - `public/` 封面 `covers/`、`brand-icon.jpg`、`favicon.png`
 - `.github/workflows/deploy.yml` GitHub Pages 自动部署
-- 历史遗留的 Qoder Sites 相关文件（`functions/`、`dev/`、`.GameSupply.qoder.site` 等）与 GitHub Pages 部署无关；旧 qoder.zone 地址不再更新，`.GameSupply.qoder.site` 已加入 `.gitignore` 仅保留本地
+- Qoder 模板残留已全部清理；旧 qoder.zone 地址不再更新
