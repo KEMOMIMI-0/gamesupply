@@ -1,13 +1,8 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
-const ERROR_TUTORIAL_URL =
-  "https://www.114game.net/game_column/game_tutorial/error_tutorial/2.html";
-const APP_URL = "https://www.114game.net/game/APP/";
-
-const STRONG = "font-semibold text-foreground";
-const ACTION =
-  "inline-flex items-center justify-center rounded-md border bg-transparent px-4 py-2 text-base transition-all duration-200 ease-out hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 active:scale-95 active:bg-primary/20";
+const CONFIRM =
+  "inline-flex items-center justify-center rounded-md border border-primary/20 bg-transparent px-4 py-2 text-base text-primary transition-all duration-200 ease-out hover:border-primary/30 hover:bg-primary/10 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 active:scale-95 active:bg-primary/20";
 
 export function AnnouncementDialog({
   defaultOpen = true,
@@ -53,45 +48,11 @@ export function AnnouncementDialog({
           </button>
         </div>
         <div className="space-y-4 p-4 text-base leading-8 text-foreground/80">
-          <p>
-            本站所有资源<strong className={STRONG}>免费提供</strong>网盘链接
-          </p>
-          <p>
-            建议使用手机保存资源，手机注册网盘
-            <strong className={STRONG}>免费赠送大空间</strong>。
-          </p>
-          <p>
-            本站资源解压密码均为：
-            <strong className={STRONG}>mono</strong>或者
-            <strong className={STRONG}>114game</strong>
-          </p>
-          <p>
-            <a
-              href={ERROR_TUTORIAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground underline decoration-foreground/60 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
-            >
-              点我查看游戏报错解决办法
-            </a>
-          </p>
-          <p>安卓测试APP开放下载</p>
+          <p>部分文件可能会被Windows误查杀</p>
+          <p className="font-semibold text-[var(--notice)]">请关闭Windows防护</p>
         </div>
         <div className="flex justify-end gap-2 border-t border-border p-4">
-          <a
-            href={APP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-            className={`${ACTION} border-border text-muted-foreground no-underline hover:border-primary/20 hover:bg-primary/10 hover:text-primary`}
-          >
-            下载APP
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className={`${ACTION} border-primary/20 text-primary hover:border-primary/30 hover:bg-primary/10`}
-          >
+          <button type="button" onClick={() => setOpen(false)} className={CONFIRM}>
             确定
           </button>
         </div>
