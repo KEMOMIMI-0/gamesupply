@@ -240,25 +240,7 @@
   border-color: var(--site-border);
 }
 
-/* Top announcement strip */
-.announcement-bar {
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--notice) 32%, var(--site-border));
-  background:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--notice) 15%, transparent),
-      color-mix(in srgb, var(--notice) 6%, transparent)
-    ),
-    var(--site-bg);
-}
-
-.announcement-tag {
-  border-color: color-mix(in srgb, var(--notice) 50%, transparent);
-  background-color: color-mix(in srgb, var(--notice) 18%, var(--site-surface));
-  color: var(--notice);
-}
-
+/* Announcement dialog emphasis */
 .announcement-em {
   color: var(--notice);
 }

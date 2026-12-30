@@ -11,7 +11,6 @@ import {
   ArrowRight,
   Download,
   Heart,
-  Megaphone,
   PackageOpen,
   RotateCcw,
   Search,
@@ -21,6 +20,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { AnnouncementDialog } from "@/components/AnnouncementDialog";
 import { ResourceCard } from "@/components/ResourceCard";
 import { ResourceDialog } from "@/components/ResourceDialog";
 import { ResourceGlyph } from "@/components/ResourceGlyph";
@@ -298,20 +298,6 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <div role="note" aria-label="重要公告" className="announcement-bar">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-2 text-center sm:px-6">
-          <span className="announcement-tag inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] leading-4 font-semibold tracking-wide sm:text-xs sm:leading-5">
-            <Megaphone className="size-3.5" aria-hidden="true" />
-            重要公告
-          </span>
-          <p className="text-xs leading-5 text-foreground/85 sm:text-sm sm:leading-6">
-            部分文件可能会被Windows误查杀{" "}
-            <span className="announcement-em font-semibold whitespace-nowrap">
-              请关闭Windows防护
-            </span>
-          </p>
-        </div>
-      </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
           <a
@@ -676,6 +662,8 @@ export default function App() {
           </p>
         </div>
       </footer>
+
+      <AnnouncementDialog defaultOpen={selectedId === null} />
 
       <ResourceDialog
         resource={selectedResource}
