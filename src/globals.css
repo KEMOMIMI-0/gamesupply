@@ -240,11 +240,6 @@
   border-color: var(--site-border);
 }
 
-/* Announcement dialog emphasis */
-.announcement-em {
-  color: var(--notice);
-}
-
 @keyframes rise-in {
   from {
     opacity: 0;
