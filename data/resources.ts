@@ -241,6 +241,31 @@ export const RESOURCES: Resource[] = [
     downloadUrl: "https://pan.quark.cn/s/09fd1762d6b6",
     cover: "/covers/cod-black-ops-2-zombies.png",
   },
+  {
+    id: "ghostrunner",
+    name: "幽灵行者",
+    category: "games",
+    game: "Ghostrunner",
+    pitch: "赛博朋克第一人称动作《幽灵行者》（Ghostrunner）Windows 安装包，分卷共约 18.74 GB。",
+    description: [
+      "《幽灵行者》（Ghostrunner）是 One More Level 开发、505 Games 发行的第一人称赛博朋克动作游戏，以在达摩天塔中飞檐走壁的跑酷与一击必杀的刀战为特色，包含快节奏战斗、平台跳跃与 Boss 战等玩法，是赛博朋克动作游戏的代表作品之一。",
+      "本站收录的安装包为 Windows 安装程序（Setup），由 Ghostrunner.exe 与 Ghostrunner-1.bin、Ghostrunner-2.bin 共 3 个分卷文件组成，合计约 18.74 GB，版本标注 1.5，安装包时间 2026-12-30。安装包通过夸克网盘分享提供，点击「下载安装包」即可前往下载，下载后请将 3 个文件放在同一文件夹内，运行 Ghostrunner.exe 即可安装。",
+    ],
+    highlights: [
+      "赛博朋克第一人称动作《幽灵行者》（Ghostrunner）Windows 安装程序",
+      "安装包版本标注 1.5",
+      "Ghostrunner.exe 与 2 个 .bin 分卷，共约 18.74 GB",
+    ],
+    tags: ["幽灵行者", "Ghostrunner", "赛博朋克", "第一人称", "动作", "跑酷", "动作游戏", "单机"],
+    version: "1.5",
+    size: "18.74 GB",
+    platform: "Windows",
+    license: "商业软件（安装包）",
+    updated: "2026-12-30",
+    sourceLabel: "夸克网盘",
+    downloadUrl: "https://pan.quark.cn/s/5087ea218537",
+    cover: "/covers/ghostrunner.png",
+  },
 ];
 
 export const RESOURCE_MAP = new Map(RESOURCES.map((resource) => [resource.id, resource]));
