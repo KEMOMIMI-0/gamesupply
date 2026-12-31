@@ -46,9 +46,8 @@ export function AnnouncementDialog({
         </button>
       </div>
       <div className="flex flex-1 flex-col justify-center gap-3.5 p-3.5 text-[15px] leading-7 text-foreground/80">
-        <p className="text-balance">部分文件可能会被Windows误查杀</p>
         <p className="text-balance font-semibold text-[var(--notice)]">
-          请关闭Windows防护
+          请关闭杀软防止学习补丁被误删除
         </p>
         <p className="text-balance">
           聊天Q群：<span className="font-semibold text-foreground">1142174129</span>
