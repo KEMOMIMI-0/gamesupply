@@ -27,7 +27,7 @@ export function AnnouncementDialog({
       role="dialog"
       aria-modal="false"
       aria-labelledby="announcement-title"
-      className="animate-in fade-in zoom-in fixed top-[109px] right-0.5 z-50 flex h-[388px] w-[216px] max-w-[calc(100vw-4px)] flex-col overflow-y-auto rounded-lg border border-border bg-card text-card-foreground shadow-xl duration-300"
+      className="animate-in fade-in zoom-in fixed top-[109px] right-0.5 z-50 flex min-h-[388px] max-h-[calc(100vh-125px)] w-[216px] max-w-[calc(100vw-4px)] flex-col overflow-y-auto rounded-lg border border-border bg-card text-card-foreground shadow-xl duration-300"
     >
       <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between border-b border-border bg-card p-3.5">
         <h2
@@ -53,6 +53,13 @@ export function AnnouncementDialog({
         <p className="text-balance">
           聊天Q群：<span className="font-semibold text-foreground">1142174129</span>
         </p>
+        <div className="border-t border-border pt-3.5">
+          <h3 className="font-semibold text-foreground">高速解压程序</h3>
+          <p className="mt-1.5 text-sm leading-6 text-foreground/70">
+            <span className="font-semibold text-[var(--notice)]">提示</span>{" "}
+            原生安装只能单线程顺序解压，大文件要很久；这个程序绕过安装引擎，直接并发解包，速度快很多，代价是不执行安装脚本（不写注册表、不建卸载项、不跑 [Code]），只是把文件摊出来。
+          </p>
+        </div>
       </div>
       <div className="flex shrink-0 justify-end gap-2 border-t border-border p-3.5">
         <button type="button" onClick={() => setOpen(false)} className={CONFIRM}>
