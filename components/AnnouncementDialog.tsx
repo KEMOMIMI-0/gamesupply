@@ -50,6 +50,9 @@ export function AnnouncementDialog({
         <p className="text-balance font-semibold text-[var(--notice)]">
           请关闭Windows防护
         </p>
+        <p className="text-balance">
+          聊天Q群：<span className="font-semibold text-foreground">1142174129</span>
+        </p>
       </div>
       <div className="flex shrink-0 justify-end gap-2 border-t border-border p-3.5">
         <button type="button" onClick={() => setOpen(false)} className={CONFIRM}>
