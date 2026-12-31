@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { ResourceGlyph } from "@/components/ResourceGlyph";
 import { CATEGORY_MAP, formatUpdated, type Resource } from "@/data/resources";
-import { assetUrl, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 interface ResourceDialogProps {
   resource: Resource | null;
@@ -137,43 +137,6 @@ export function ResourceDialog({
                 </div>
               ))}
             </dl>
-
-            {resource.attachments && resource.attachments.length > 0 && (
-              <div className="space-y-2.5">
-                <p className="text-xs text-muted-foreground">配套工具</p>
-                {resource.attachments.map((file) => (
-                  <div
-                    key={file.file}
-                    className="flex flex-col gap-3 rounded-xl border border-border bg-secondary/40 p-4 sm:flex-row sm:items-center"
-                  >
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-foreground">
-                          {file.name}
-                        </span>
-                        <span className="rounded-full border border-border bg-card px-2 py-0.5 text-xs text-muted-foreground">
-                          Windows · {file.size}
-                        </span>
-                      </div>
-                      <p className="text-xs leading-5 text-muted-foreground">
-                        {file.description}
-                      </p>
-                    </div>
-                    <Button
-                      asChild
-                      variant="ghost"
-                      size="sm"
-                      className="h-9 shrink-0 self-start rounded-lg border border-primary/25 px-3.5 text-primary hover:border-primary/40 hover:bg-primary/10 hover:text-primary active:scale-95 sm:self-center"
-                    >
-                      <a href={assetUrl(file.file)} download>
-                        <Download className="size-4" aria-hidden="true" />
-                        下载程序
-                      </a>
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            )}
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs text-muted-foreground">标签</span>
