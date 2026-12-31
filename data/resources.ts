@@ -100,6 +100,7 @@ export const RESOURCES: Resource[] = [
     description: [
       "《生化危机7》（Resident Evil 7: Biohazard）是 CAPCOM 出品的生存恐怖游戏，以第一人称视角、贝克农场与伊森寻找妻子的剧情为特色，包含主线流程与多部 DLC 章节等玩法，是《生化危机》系列回归生存恐怖本源的代表作品之一。",
       "本站收录的安装包为 Windows 安装程序（Setup），由 Resident Evil 7.exe 与 Resident Evil 7-1.bin、Resident Evil 7-2.bin、Resident Evil 7-3.bin 共 4 个分卷文件组成，合计约 60.10 GB，版本标注 1.5，安装包时间 2026-12-24。安装包通过夸克网盘分享提供，点击「下载安装包」即可前往下载，下载后请将 4 个文件放在同一文件夹内，运行 Resident Evil 7.exe 即可安装。",
+      "夸克网盘分享内同时附带「高速解压程序」（高速解压程序.exe），可用于大文件并发解包：原生安装只能单线程顺序解压，大文件要很久；这个程序绕过安装引擎，直接并发解包，速度快很多，代价是不执行安装脚本（不写注册表、不建卸载项、不跑 [Code]），只是把文件摊出来。使用时运行高速解压程序.exe，选择安装程序 Resident Evil 7.exe（或将所在文件夹拖入窗口），设置输出目录后即可开始解压。",
     ],
     highlights: [
       "经典生存恐怖《生化危机7》（Resident Evil 7: Biohazard）Windows 安装程序",
