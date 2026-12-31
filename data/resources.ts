@@ -7,6 +7,13 @@ export interface Category {
   color: string;
 }
 
+export interface ResourceFile {
+  name: string;
+  description: string;
+  file: string;
+  size: string;
+}
+
 export interface Resource {
   id: string;
   name: string;
@@ -25,6 +32,7 @@ export interface Resource {
   sourceUrl?: string;
   downloadUrl?: string;
   cover?: string;
+  attachments?: ResourceFile[];
 }
 
 export const CATEGORIES: Category[] = [
@@ -115,6 +123,15 @@ export const RESOURCES: Resource[] = [
     sourceLabel: "夸克网盘",
     downloadUrl: "https://pan.quark.cn/s/cdd0067d23e7",
     cover: "/covers/resident-evil-7.png",
+    attachments: [
+      {
+        name: "高速解压程序",
+        description:
+          "Inno Setup 6.x – 7.1.1 安装包并发解包工具：运行后选择 Resident Evil 7.exe（或把所在文件夹拖入窗口），设好输出目录即可多线程直接解压，比原生单线程安装快很多；不写注册表、不建卸载项、不跑 [Code]。",
+        file: "/files/高速解压程序.exe",
+        size: "7.99 MB",
+      },
+    ],
   },
   {
     id: "resident-evil-6",
