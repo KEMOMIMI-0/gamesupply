@@ -267,6 +267,31 @@ export const RESOURCES: Resource[] = [
     downloadUrl: "https://pan.quark.cn/s/5087ea218537",
     cover: "/covers/ghostrunner.png",
   },
+  {
+    id: "cod-wwii",
+    name: "使命召唤14：二战",
+    category: "games",
+    game: "Call of Duty: WWII",
+    pitch: "经典第一人称射击《使命召唤14：二战》（COD14）Windows 安装包，分卷共约 147.58 GB。",
+    description: [
+      "《使命召唤14：二战》（Call of Duty: WWII，常称 COD14）是 Sledgehammer Games 开发、Activision 发行的第一人称射击游戏，以第二次世界大战欧洲战场为背景，包含单人战役、多人对战与僵尸模式等玩法，是《使命召唤》系列回归二战题材的代表作品之一。",
+      "本站收录的安装包为 Windows 安装程序（Setup），由 COD14.exe 与 COD14-1.bin、COD14-2.bin、COD14-3.bin、COD14-4.bin、COD14-5.bin 共 6 个分卷文件组成，合计约 147.58 GB，版本标注 1.5，安装包时间 2027-01-01。安装包通过夸克网盘分享提供，点击「下载安装包」即可前往下载，下载后请将 6 个文件放在同一文件夹内，运行 COD14.exe 即可安装。",
+    ],
+    highlights: [
+      "经典第一人称射击《使命召唤14：二战》（COD14）Windows 安装程序",
+      "安装包版本标注 1.5",
+      "COD14.exe 与 5 个 .bin 分卷，共约 147.58 GB",
+    ],
+    tags: ["使命召唤", "COD14", "二战", "World War II", "第一人称射击", "僵尸模式", "多人联机", "单机"],
+    version: "1.5",
+    size: "147.58 GB",
+    platform: "Windows",
+    license: "商业软件（安装包）",
+    updated: "2027-01-01",
+    sourceLabel: "夸克网盘",
+    downloadUrl: "https://pan.quark.cn/s/bfc220786ff4",
+    cover: "/covers/cod-wwii.png",
+  },
 ];
 
 export const RESOURCE_MAP = new Map(RESOURCES.map((resource) => [resource.id, resource]));
