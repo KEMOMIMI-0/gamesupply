@@ -283,7 +283,7 @@ export const RESOURCES: Resource[] = [
       "安装包版本标注 1.5",
       "COD14.exe 与 5 个 .bin 分卷，共约 147.58 GB",
     ],
-    tags: ["使命召唤", "COD14", "二战", "World War II", "第一人称射击", "僵尸模式", "多人联机", "单机"],
+    tags: ["使命召唤", "COD14", "二战", "World War II", "第一人称射击", "僵尸模式", "多人联机", "局域网", "单机"],
     version: "1.5",
     size: "147.58 GB",
     platform: "Windows",
